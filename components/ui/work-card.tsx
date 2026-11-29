@@ -11,7 +11,7 @@ export function WorkCard({ work }: { work: Work }) {
         <WorkCover work={work} showCredit={false} />
         <div className="absolute left-3.5 top-3.5 flex flex-col items-start gap-2">
           {work.cover.kind !== "photo" && <StatusBadge />}
-          {work.badge && <AwardBadge label={work.badge} />}
+          {work.badge && <AwardBadge label={work.badge} square />}
         </div>
       </div>
       <div className="flex items-baseline justify-between gap-4">
@@ -31,7 +31,7 @@ export function WorkCard({ work }: { work: Work }) {
           {work.tags.map((tag) => (
             <li
               key={tag}
-              className="rounded-full border border-line px-2 py-0.5 font-mono text-xs leading-[normal] text-muted"
+              className="border border-line px-2 py-0.5 font-mono text-xs leading-[normal] text-muted"
             >
               {tag}
             </li>
