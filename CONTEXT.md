@@ -19,7 +19,7 @@ _Avoid_: repo, app
 The image on a Work card. A photo when one exists, shown in full colour with a specular shine on its edge. Otherwise a generated colourful pattern, shown as monochrome dots until the Audience hovers and then revealed in colour around the cursor.
 
 **Status badge**:
-The plain pill on a Work Cover that has no photo, reading "Under development" with an icon. Shown on the Works page card of every Work without a photo, so it is never set by hand. The small Home thumbnail of that Work carries no badge. Distinct from the Award badge.
+The plain square badge on a Work Cover that has no photo, reading "Under development" with an icon. Shown on the Works page card of every Work without a photo, so it is never set by hand. The small Home thumbnail of that Work carries no badge. Distinct from the Award badge.
 _Avoid_: tag, label
 
 **Category**:
@@ -55,4 +55,4 @@ Split-remittance app for OFWs on Stellar, built for the Stellar APAC Hackathon 2
 - Writings are hidden until the Owner has a first essay, including their route, RSS feed, nav link, footer RSS link and the Home "Recent writings" section. They appear automatically once a Writing exists.
 - Colour comes from photos; the interface itself stays neutral.
 - Event photos and Work photos show in full colour at rest; Writing images stay muted until the Audience interacts. Work Covers without a photo are the exception: dots at rest, colour on interaction.
-- Photos carry credit to their source (RISFI, Rise In and Stellar).
+- Photos carry credit to their source (Rise In and Stellar), except photos the Owner's own team took, such as the AGAPAI photos, which carry no credit.

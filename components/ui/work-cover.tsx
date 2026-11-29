@@ -17,7 +17,7 @@ export function WorkCover({
     ? "size-14 rounded-lg"
     : size === "hero"
       ? "h-[340px] rounded-[14px]"
-      : "aspect-[348/216] rounded-xl";
+      : "aspect-[348/216]"; // Works page cards: square corners
 
   if (cover.kind === "photo") {
     return (
