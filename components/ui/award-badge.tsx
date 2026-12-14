@@ -5,8 +5,10 @@ import StarBorder from "./star-border";
 // Wins and awards only, never a generic tag.
 export function AwardBadge({
   label,
+  square = false,
 }: {
   label: string;
+  square?: boolean;
 }) {
   return (
     <StarBorder
@@ -14,7 +16,7 @@ export function AwardBadge({
       theme="light"
       color="#0a0a0a"
       duration={6}
-      radius={99}
+      radius={square ? 0 : 99}
       thickness={1}
       glow={0}
       hover="none"
