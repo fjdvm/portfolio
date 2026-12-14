@@ -11,7 +11,7 @@ export function WorkCard({ work }: { work: Work }) {
         <WorkCover work={work} showCredit={false} />
         <div className="absolute left-3.5 top-3.5 flex flex-col items-start gap-2">
           {work.cover.kind !== "photo" && <StatusBadge />}
-          {work.badge && <AwardBadge label={work.badge} square />}
+          {work.badge && <AwardBadge label={work.badge} />}
         </div>
       </div>
       <div className="flex items-baseline justify-between gap-4">
@@ -26,17 +26,7 @@ export function WorkCard({ work }: { work: Work }) {
       {work.cover.kind === "photo" && work.cover.credit && (
         <p className="text-xs text-muted">Photo: {work.cover.credit}</p>
       )}
-      <div className="mt-auto flex items-center justify-between gap-4">
-        <ul className="flex flex-wrap gap-1.5">
-          {work.tags.map((tag) => (
-            <li
-              key={tag}
-              className="border border-line px-2 py-0.5 font-mono text-xs leading-[normal] text-muted"
-            >
-              {tag}
-            </li>
-          ))}
-        </ul>
+      <div className="mt-auto flex items-center justify-end gap-4">
         {(work.liveUrl || work.codeUrl) && (
           <div className="flex shrink-0 gap-3.5 text-[13px] leading-[normal] text-ink">
             {work.liveUrl && (

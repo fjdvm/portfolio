@@ -12,7 +12,7 @@ Recruiters and hiring managers evaluating the Owner for tech roles.
 _Avoid_: visitors, users
 
 **Work**:
-A piece of tech work the Owner shows, with a title, year, summary, stack tags, and optional live link.
+A piece of tech work the Owner shows, with a title, year, summary, and optional live link.
 _Avoid_: repo, app
 
 **Cover**:
