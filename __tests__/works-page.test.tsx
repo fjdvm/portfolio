@@ -33,18 +33,12 @@ test("lists the four Works in order", () => {
   expect(titles).toEqual(["AGAPAI", "INGAT Remit", "PACE", "CREOMS"]);
 });
 
-test("each card shows year, summary and stack tags", () => {
+test("each card shows its year and no stack tags", () => {
   render(<WorksPage />);
-  const expected: Record<string, string[]> = {
-    CREOMS: ["web", "client"],
-    AGAPAI: ["mobile", "offline-first"],
-    "INGAT Remit": ["stellar", "fintech"],
-    PACE: ["ai", "research"],
-  };
-  for (const [title, tags] of Object.entries(expected)) {
+  for (const title of ["CREOMS", "AGAPAI", "INGAT Remit", "PACE"]) {
     const c = card(title);
     expect(c.getByText("2026")).toBeDefined();
-    for (const tag of tags) expect(c.getByText(tag)).toBeDefined();
+    expect(c.queryByRole("list")).toBeNull();
   }
 });
 

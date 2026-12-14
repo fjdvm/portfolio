@@ -17,7 +17,6 @@ export type Work = {
   year: number;
   summary: string;
   categories: Category[];
-  tags: string[];
   badge?: string;
   liveUrl?: string;
   codeUrl?: string;
@@ -37,7 +36,6 @@ export const works: Work[] = [
     summary:
       "Offline-first injury first-aid app with a health-office dashboard. Champion and Most Innovative Prototype at PUP Hackathon 2026, built by a team of five with me as AI and lead developer.",
     categories: ["Mobile", "Hackathon"],
-    tags: ["mobile", "offline-first"],
     liveUrl: "https://agapai-web.vercel.app",
   },
   {
@@ -52,7 +50,6 @@ export const works: Work[] = [
     summary:
       "Split-remittance app for OFWs on Stellar, built for the Stellar APAC Hackathon 2026.",
     categories: ["Web", "Hackathon"],
-    tags: ["stellar", "fintech"],
     liveUrl: "https://ingat-ten.vercel.app",
   },
   {
@@ -68,7 +65,6 @@ export const works: Work[] = [
     summary:
       "A coding workspace with an AI tutor that guides you instead of solving it for you. Undergraduate research.",
     categories: ["Web", "Research"],
-    tags: ["ai", "research"],
     liveUrl: "https://pace-rnd.vercel.app",
     codeUrl: "https://github.com/fjdvm/pace",
   },
@@ -79,7 +75,6 @@ export const works: Work[] = [
     summary:
       "Customer relationship and e-commerce ordering management system for a client. I lead its development.",
     categories: ["Web"],
-    tags: ["web", "client"],
   },
 ];
 
