@@ -5,6 +5,8 @@ export type Cover =
       alt: string;
       credit?: string;
       position?: string;
+      // Further images the Works page card cross-fades to, one per sweep of the shine.
+      more?: { src: string; alt: string; position?: string }[];
     }
   | { kind: "gradient" };
 
@@ -29,6 +31,16 @@ export const works: Work[] = [
       src: "/images/works/AGAPAI_Champion.jpg",
       alt: "Team AI Did It holding the Champion and Most Innovative Prototype plaques",
       position: "center 5%",
+      more: [
+        {
+          src: "/images/works/AGAPAI_landing.jpg",
+          alt: "The AGAPAI landing page: Care that works, even when the signal doesn't",
+        },
+        {
+          src: "/images/works/AGAPAI_how-it-works.jpg",
+          alt: "AGAPAI in three steps: snap or tap, answer a few questions, care at home or get help",
+        },
+      ],
     },
     year: 2026,
     badge: "Winner · PUP Hackathon 2026",
@@ -57,6 +69,16 @@ export const works: Work[] = [
       kind: "photo",
       src: "/images/works/PACE_landing.jpg",
       alt: "The PACE landing page: A coding platform with regulated AI for programming courses",
+      more: [
+        {
+          src: "/images/works/PACE_what-is-pace.jpg",
+          alt: "What is PACE: a hint-only AI tutor inside a browser code editor",
+        },
+        {
+          src: "/images/works/PACE_study.jpg",
+          alt: "The PACE study: what it measures, and what it does not claim",
+        },
+      ],
       credit: "PACE",
       position: "top",
     },
@@ -72,6 +94,20 @@ export const works: Work[] = [
       kind: "photo",
       src: "/images/works/CREOMS_landing.jpg",
       alt: "The CREOMS landing page: A taste of heritage, run with care",
+      more: [
+        {
+          src: "/images/works/CREOMS_dashboard.jpg",
+          alt: "The CREOMS Summary dashboard with sales, orders and items needing attention",
+        },
+        {
+          src: "/images/works/CREOMS_orders.jpg",
+          alt: "The CREOMS Orders board, grouped by To pay, To ship, To receive and Completed",
+        },
+        {
+          src: "/images/works/CREOMS_tickets.jpg",
+          alt: "The CREOMS Tickets list",
+        },
+      ],
     },
     year: 2026,
     summary:
@@ -84,6 +120,12 @@ export const works: Work[] = [
       kind: "photo",
       src: "/images/works/Ecommerce_landing.jpg",
       alt: "The online store's landing page: Premium Ube Jam & Ube Halaya",
+      more: [
+        {
+          src: "/images/works/Ecommerce_signin.jpg",
+          alt: "The online store's sign-in page",
+        },
+      ],
     },
     year: 2026,
     summary:
@@ -92,8 +134,8 @@ export const works: Work[] = [
   },
 ];
 
-export const selectedWorks = ["CREOMS", "AGAPAI", "INGAT Remit"].map(
-  (title) => works.find((p) => p.title === title)!,
+export const selectedWorks = ["CREOMS", "AGAPAI", "INGAT Remit"].map((title) =>
+  works.find((p) => p.title === title)!,
 );
 
 export type CommunityEvent = {

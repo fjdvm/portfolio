@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { mockMatchMedia } from "../vitest.setup";
 import WorksPage from "@/app/works/page";
 
@@ -166,5 +166,58 @@ test("the shine follows the pointer when motion is allowed", () => {
     expect(rim.dataset.follow).toBeUndefined();
   } finally {
     mockMatchMedia(true);
+  }
+});
+
+// One sweep of the glint. jsdom's style makes React listen for the WebKit-prefixed name.
+function sweep(sheen: Element) {
+  for (const type of ["animationiteration", "webkitAnimationIteration"])
+    sheen.dispatchEvent(new Event(type, { bubbles: true }));
+  act(() => vi.advanceTimersByTime(1500));
+}
+
+test("a card with more images shows one at a time and moves on with each sweep of the shine", () => {
+  vi.useFakeTimers();
+  mockMatchMedia(false);
+  try {
+    render(<WorksPage />);
+    const c = card("PACE");
+    expect(c.getByRole("img").getAttribute("alt")).toMatch(/landing page/);
+    const sheen = c.getByTestId("photo-shine").parentElement!.querySelector(".shine-sheen")!;
+    sweep(sheen);
+    expect(c.getByRole("img").getAttribute("alt")).toMatch(/What is PACE/);
+    sweep(sheen);
+    sweep(sheen);
+    expect(c.getByRole("img").getAttribute("alt")).toMatch(/landing page/);
+  } finally {
+    vi.useRealTimers();
+    mockMatchMedia(true);
+  }
+});
+
+test("a card with one image stays on it", () => {
+  vi.useFakeTimers();
+  mockMatchMedia(false);
+  try {
+    render(<WorksPage />);
+    const c = card("INGAT Remit");
+    const sheen = c.getByTestId("photo-shine").parentElement!.querySelector(".shine-sheen")!;
+    sweep(sheen);
+    expect(c.getByRole("img").getAttribute("alt")).toMatch(/Stellar APAC/);
+  } finally {
+    vi.useRealTimers();
+    mockMatchMedia(true);
+  }
+});
+
+test("under reduced motion a card stays on its first image", () => {
+  vi.useFakeTimers();
+  try {
+    render(<WorksPage />);
+    const c = card("PACE");
+    sweep(c.getByTestId("photo-shine").parentElement!.querySelector(".shine-sheen")!);
+    expect(c.getByRole("img").getAttribute("alt")).toMatch(/landing page/);
+  } finally {
+    vi.useRealTimers();
   }
 });

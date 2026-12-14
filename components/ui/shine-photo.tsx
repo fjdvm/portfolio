@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
@@ -19,24 +19,46 @@ function useReducedMotion() {
   );
 }
 
+export type Slide = { src: string; alt: string; position?: string };
+
+// The glint takes 45% of its 7s cycle to cross the photo; swap the image as it passes the middle.
+const SWAP_DELAY_MS = 1200;
+
 // A Work photo in full colour with a soft white gradient highlight on its inside rim. The highlight
 // sweeps slowly at rest and points at the cursor (or touch) while it is over the card.
+// With `more`, each glint that crosses the photo cross-fades it to the next image.
 export function ShinePhoto({
   src,
   alt,
   position,
   sizes,
   fit = "cover",
+  more = [],
 }: {
   src: string;
   alt: string;
   position?: string;
   sizes: string;
   fit?: "cover" | "contain";
+  more?: Slide[];
 }) {
   const reduceMotion = useReducedMotion();
   const rim = useRef<HTMLDivElement>(null);
   const spot = useRef<HTMLDivElement>(null);
+  const slides: Slide[] = [{ src, alt, position }, ...more];
+  const [current, setCurrent] = useState(0);
+  const swap = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(swap.current), []);
+
+  // Each new sweep of the glint (an animation iteration; none under reduced motion).
+  function nextSlide() {
+    if (reduceMotion || slides.length < 2) return;
+    clearTimeout(swap.current);
+    swap.current = setTimeout(
+      () => setCurrent((i) => (i + 1) % slides.length),
+      SWAP_DELAY_MS,
+    );
+  }
 
   function follow(e: React.PointerEvent<HTMLDivElement>) {
     if (reduceMotion) return;
@@ -73,17 +95,22 @@ export function ShinePhoto({
       onPointerLeave={rest}
       onPointerCancel={rest}
     >
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        sizes={sizes}
-        className={fit === "contain" ? "object-contain" : "object-cover"}
-        style={{ objectPosition: position }}
-      />
+      {slides.map((slide, i) => (
+        <Image
+          key={slide.src}
+          src={slide.src}
+          alt={slide.alt}
+          aria-hidden={i === current ? undefined : true}
+          fill
+          sizes={sizes}
+          className={`${fit === "contain" ? "object-contain" : "object-cover"} transition-opacity duration-700 ${i === current ? "opacity-100" : "opacity-0"}`}
+          style={{ objectPosition: slide.position }}
+        />
+      ))}
       <div
         aria-hidden="true"
         data-static={reduceMotion ? "true" : undefined}
+        onAnimationIteration={nextSlide}
         className="shine-sheen pointer-events-none absolute inset-0 rounded-[inherit]"
       />
       <div
