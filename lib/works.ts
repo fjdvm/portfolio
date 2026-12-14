@@ -56,8 +56,8 @@ export const works: Work[] = [
     title: "PACE",
     cover: {
       kind: "photo",
-      src: "/images/works/PACE_work.png",
-      alt: "The PACE landing page: Hints, not answers",
+      src: "/images/works/PACE_landing.jpg",
+      alt: "The PACE landing page: A coding platform with regulated AI for programming courses",
       credit: "PACE",
       position: "top",
     },
@@ -70,10 +70,26 @@ export const works: Work[] = [
   },
   {
     title: "CREOMS",
-    cover: { kind: "gradient" },
+    cover: {
+      kind: "photo",
+      src: "/images/works/CREOMS_landing.jpg",
+      alt: "The CREOMS landing page: A taste of heritage, run with care",
+    },
     year: 2026,
     summary:
-      "Customer relationship and e-commerce ordering management system for a client. I lead its development.",
+      "Customer relationship and e-commerce ordering management system for a client, built as a capstone project. I lead its development.",
+    categories: ["Web"],
+  },
+  {
+    title: "Ecommerce Website",
+    cover: {
+      kind: "photo",
+      src: "/images/works/Ecommerce_landing.jpg",
+      alt: "The online store's landing page: Premium Ube Jam & Ube Halaya",
+    },
+    year: 2026,
+    summary:
+      "Online store for the same client as CREOMS, built alongside it as a capstone project.",
     categories: ["Web"],
   },
 ];

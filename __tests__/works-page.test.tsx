@@ -27,15 +27,15 @@ test("shows the intro line", () => {
   ).toBeDefined();
 });
 
-test("lists the four Works in order", () => {
+test("lists the five Works in order", () => {
   render(<WorksPage />);
   const titles = cards().map((c) => within(c).getByRole("heading").textContent);
-  expect(titles).toEqual(["AGAPAI", "INGAT Remit", "PACE", "CREOMS"]);
+  expect(titles).toEqual(["AGAPAI", "INGAT Remit", "PACE", "CREOMS", "Ecommerce Website"]);
 });
 
 test("each card shows its year and no stack tags", () => {
   render(<WorksPage />);
-  for (const title of ["CREOMS", "AGAPAI", "INGAT Remit", "PACE"]) {
+  for (const title of ["AGAPAI", "INGAT Remit", "PACE", "CREOMS", "Ecommerce Website"]) {
     const c = card(title);
     expect(c.getByText("2026")).toBeDefined();
     expect(c.queryByRole("list")).toBeNull();
@@ -104,21 +104,26 @@ test("AGAPAI shows an image Cover with no credit", () => {
   expect(c.queryByText(/^Photo:/)).toBeNull();
 });
 
-test("CREOMS shows the pattern Cover and no photo or credit", () => {
+test("CREOMS and the Ecommerce Website show a screenshot Cover with no credit", () => {
   render(<WorksPage />);
-  for (const title of ["CREOMS"]) {
+  for (const title of ["CREOMS", "Ecommerce Website"]) {
     const c = card(title);
-    expect(c.getByTestId("cover-pattern")).toBeDefined();
-    expect(c.queryByRole("img")).toBeNull();
+    expect(c.getByRole("img")).toBeDefined();
+    expect(c.queryByTestId("cover-pattern")).toBeNull();
     expect(c.queryByText(/^Photo:/)).toBeNull();
   }
 });
 
-test("only Works without a photo show the Under development Status badge", () => {
+test("every Work has a photo, so no card shows the Status badge", () => {
   render(<WorksPage />);
-  expect(card("CREOMS").getByText("Under development")).toBeDefined();
-  for (const title of ["AGAPAI", "INGAT Remit", "PACE"]) {
-    expect(card(title).queryByText("Under development")).toBeNull();
+  expect(screen.queryByText("Under development")).toBeNull();
+});
+
+test("CREOMS and the Ecommerce Website are capstone projects with no links", () => {
+  render(<WorksPage />);
+  for (const title of ["CREOMS", "Ecommerce Website"]) {
+    expect(card(title).getByText(/capstone project/)).toBeDefined();
+    expect(card(title).queryAllByRole("link")).toHaveLength(0);
   }
 });
 
@@ -135,25 +140,17 @@ test("under reduced motion, photo Covers show the unprocessed image with alt tex
   expect(img.getAttribute("alt")).toMatch(/Champion and Most Innovative/);
 });
 
-test("the pattern Cover does not repeat the title", () => {
+test("photo Covers carry the edge shine", () => {
   render(<WorksPage />);
-  const c = card("CREOMS");
-  expect(c.getByTestId("cover-pattern").textContent).toBe("");
-  expect(c.getAllByText("CREOMS")).toHaveLength(1);
-});
-
-test("photo Covers carry the edge shine; the pattern Cover does not", () => {
-  render(<WorksPage />);
-  for (const title of ["AGAPAI", "INGAT Remit", "PACE"]) {
+  for (const title of ["AGAPAI", "INGAT Remit", "PACE", "CREOMS", "Ecommerce Website"]) {
     expect(card(title).getByTestId("photo-shine")).toBeDefined();
   }
-  expect(card("CREOMS").queryByTestId("photo-shine")).toBeNull();
 });
 
 test("under reduced motion the shine is a static highlight", () => {
   const { container } = render(<WorksPage />);
   const rims = container.querySelectorAll(".shine-rim");
-  expect(rims).toHaveLength(3);
+  expect(rims).toHaveLength(5);
   for (const rim of rims) expect(rim.getAttribute("data-static")).toBe("true");
 });
 
