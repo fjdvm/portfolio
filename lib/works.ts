@@ -19,7 +19,6 @@ export type Work = {
   categories: Category[];
   badge?: string;
   liveUrl?: string;
-  codeUrl?: string;
 };
 
 export const works: Work[] = [
@@ -66,7 +65,6 @@ export const works: Work[] = [
       "A coding workspace with an AI tutor that guides you instead of solving it for you. Undergraduate research.",
     categories: ["Web", "Research"],
     liveUrl: "https://pace-rnd.vercel.app",
-    codeUrl: "https://github.com/fjdvm/pace",
   },
   {
     title: "CREOMS",
