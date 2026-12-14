@@ -27,25 +27,13 @@ export function WorkCard({ work }: { work: Work }) {
         <p className="text-xs text-muted">Photo: {work.cover.credit}</p>
       )}
       <div className="mt-auto flex items-center justify-end gap-4">
-        {(work.liveUrl || work.codeUrl) && (
-          <div className="flex shrink-0 gap-3.5 text-[13px] leading-[normal] text-ink">
-            {work.liveUrl && (
-              <a
-                href={work.liveUrl}
-                className="underline after:content-['_↗']"
-              >
-                Live
-              </a>
-            )}
-            {work.codeUrl && (
-              <a
-                href={work.codeUrl}
-                className="underline after:content-['_↗']"
-              >
-                Code
-              </a>
-            )}
-          </div>
+        {work.liveUrl && (
+          <a
+            href={work.liveUrl}
+            className="shrink-0 text-[13px] leading-[normal] text-ink underline after:content-['_↗']"
+          >
+            Live
+          </a>
         )}
       </div>
     </article>

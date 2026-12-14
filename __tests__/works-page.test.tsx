@@ -22,7 +22,7 @@ test("shows the intro line", () => {
   render(<WorksPage />);
   expect(
     screen.getByText(
-      "Things I've built for class, for hackathons, and for fun. Most are small; a few are still going.",
+      "Things I've built for clients, class, hackathons, and for fun.",
     ),
   ).toBeDefined();
 });
@@ -57,10 +57,10 @@ test("AGAPAI and INGAT Remit link Live only", () => {
   }
 });
 
-test("PACE links Live and Code", () => {
+test("PACE links Live only, no Code link", () => {
   render(<WorksPage />);
   const links = card("PACE").getAllByRole("link");
-  expect(links.map((l) => l.textContent)).toEqual(["Live", "Code"]);
+  expect(links.map((l) => l.textContent)).toEqual(["Live"]);
 });
 
 test("never names the client", () => {

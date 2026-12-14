@@ -140,11 +140,11 @@ body {
 .shine-sheen {
   background: linear-gradient(
     115deg,
-    transparent 34%,
-    rgb(255 255 255 / 0.2) 43%,
-    rgb(255 255 255 / 0.75) 50%,
-    rgb(255 255 255 / 0.2) 57%,
-    transparent 66%
+    transparent 48%,
+    rgb(255 255 255 / 0.12) 49.2%,
+    rgb(255 255 255 / 0.35) 50%,
+    rgb(255 255 255 / 0.12) 50.8%,
+    transparent 52%
   );
   background-size: 300% 100%;
   background-repeat: no-repeat;
